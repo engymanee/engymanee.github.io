@@ -6,7 +6,7 @@ const DO = [{"t": "Research methods \u00b7 qual \u00b7 mixed", "b": "Qualitative
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { thread: 0, virtue: 2, open: 0 }; }
   renderVals() {
-    const acc = '#5FC4B4';
+    const acc = '#E85AAB';
     const s = this.state;
     const threads = THREADS.map((t, i) => {
       const on = i === s.thread;
@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const virtues = VIRTUES.map((v, i) => {
       const on = i === s.virtue;
       return { name: v.name, pressed: on ? 'true' : 'false', pick: () => this.setState({ virtue: i }),
-        style: { minHeight: '44px', padding: '0 16px', borderRadius: '999px', cursor: 'pointer', fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', background: on ? acc : 'transparent', color: on ? '#141716' : '#EDE6DD', border: '1px solid ' + (on ? acc : '#2A2F2E') } };
+        style: { minHeight: '44px', padding: '0 16px', borderRadius: '999px', cursor: 'pointer', fontFamily: 'Lato, sans-serif', fontSize: '13px', background: on ? acc : 'transparent', color: on ? '#1C1B18' : '#D4D1CC', border: '1px solid ' + (on ? acc : '#34322D') } };
     });
     const doItems = DO.map((d, i) => ({ t: d.t, b: d.b, num: '0' + (i + 1), open: s.open === i, expanded: s.open === i ? 'true' : 'false', sym: s.open === i ? '−' : '+', toggle: () => this.setState({ open: s.open === i ? -1 : i }) }));
     const v = VIRTUES[s.virtue];
@@ -37,26 +37,26 @@ const REGIONS = {
   virtues: { list: "virtues", tpl: (o) => `<button type="button" data-h="${reg(o.pick)}" aria-pressed="${esc(o.pressed)}" style="${css(o.style)}">${esc(o.name)}</button>` },
   threads: { list: "threads", tpl: (o) => `
 <li style="display: flex; gap: 18px">
-<div aria-hidden="true" style="flex: 0 0 16px; display: flex; flex-direction: column; align-items: center"><span style="${css(o.dot)}"></span><span style="flex: 1 1 auto; width: 1px; background: #2A2F2E"></span></div>
+<div aria-hidden="true" style="flex: 0 0 16px; display: flex; flex-direction: column; align-items: center"><span style="${css(o.dot)}"></span><span style="flex: 1 1 auto; width: 1px; background: #34322D"></span></div>
 <button type="button" data-h="${reg(o.pick)}" aria-pressed="${esc(o.pressed)}" style="${css(o.btn)}">
-<span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase"><span style="color: #5FC4B4">${esc(o.area)}</span><span style="color: #9A9187">${esc(o.years)}</span></span>
-<span style="display: block; margin-top: 6px; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.2; color: #EDE6DD">${esc(o.title)}</span>
-<span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.55; color: #B8AFA5">${esc(o.desc)}</span>
-<span style="display: block; margin-top: 10px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #9A9187">${esc(o.who)}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: Lato, system-ui, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase"><span style="color: #E85AAB">${esc(o.area)}</span><span style="color: #8E8B86">${esc(o.years)}</span></span>
+<span style="display: block; margin-top: 6px; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.2; color: #D4D1CC">${esc(o.title)}</span>
+<span style="display: block; margin-top: 8px; font-size: 17px; line-height: 1.55; color: #A8A5A0">${esc(o.desc)}</span>
+<span style="display: block; margin-top: 10px; font-family: Lato, system-ui, sans-serif; font-size: 12px; color: #8E8B86">${esc(o.who)}</span>
 </button>
 </li>
 ` },
   related: { list: "related", tpl: (o) => `
-<li style="padding: 16px 0; border-top: 1px solid #2A2F2E">
+<li style="padding: 16px 0; border-top: 1px solid #34322D">
 <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; line-height: 1.3">${esc(o.t)}</p>
-<p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #9A9187">${esc(o.m)}</p>
-${o.has ? `<a href="${esc(o.h)}" style="display: inline-flex; margin-top: 10px; padding: 4px 12px; border: 1px solid #5FC4B4; border-radius: 999px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; text-decoration: none">${esc(o.l)}</a>` : ''}
+<p style="margin: 6px 0 0; font-family: Lato, system-ui, sans-serif; font-size: 12px; color: #8E8B86">${esc(o.m)}</p>
+${o.has ? `<a href="${esc(o.h)}" style="display: inline-flex; margin-top: 10px; padding: 4px 12px; border: 1px solid #E85AAB; border-radius: 999px; font-family: Lato, system-ui, sans-serif; font-size: 12px; text-decoration: none">${esc(o.l)}</a>` : ''}
 </li>
 ` },
   doitems: { list: "doItems", tpl: (o) => `
-<div style="border-top: 1px solid #2A2F2E">
-<button type="button" data-h="${reg(o.toggle)}" aria-expanded="${esc(o.expanded)}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; background: transparent; border: 0; padding: 12px 0; cursor: pointer; text-align: left; color: #EDE6DD; font-family: Fraunces, Georgia, serif; font-size: 21px"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #5FC4B4">${esc(o.num)}</span><span style="flex: 1 1 auto">${esc(o.t)}</span><span aria-hidden="true" style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #5FC4B4">${esc(o.sym)}</span></button>
-${o.open ? `<p style="margin: 0 0 18px 36px; color: #B8AFA5; font-size: 17px">${esc(o.b)}</p>` : ''}
+<div style="border-top: 1px solid #34322D">
+<button type="button" data-h="${reg(o.toggle)}" aria-expanded="${esc(o.expanded)}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; background: transparent; border: 0; padding: 12px 0; cursor: pointer; text-align: left; color: #D4D1CC; font-family: Fraunces, Georgia, serif; font-size: 21px"><span style="font-family: Lato, system-ui, sans-serif; font-size: 12px; color: #E85AAB">${esc(o.num)}</span><span style="flex: 1 1 auto">${esc(o.t)}</span><span aria-hidden="true" style="font-family: Lato, system-ui, sans-serif; color: #E85AAB">${esc(o.sym)}</span></button>
+${o.open ? `<p style="margin: 0 0 18px 36px; color: #A8A5A0; font-size: 17px">${esc(o.b)}</p>` : ''}
 </div>
 ` }
 };
